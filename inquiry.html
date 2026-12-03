@@ -151,6 +151,13 @@ textarea.field-input{resize:vertical; min-height:56px; line-height:1.5;}
 .inquiry-btn{flex:1; text-align:center; padding:10px; border-radius:10px; font-size:11px; font-weight:800; cursor:pointer; text-decoration:none;}
 .inquiry-btn.copy{background:var(--iq-pill); color:var(--iq-ink);}
 .inquiry-btn.kakao{background:var(--iq-kakao-bg); color:var(--iq-kakao-text);}
+.inquiry-guide{display:flex; align-items:center; justify-content:center; width:100%; box-sizing:border-box; margin:0 0 12px; padding:9px 10px; border-radius:10px; border:1.5px solid var(--iq-accent); background:#f8eef0; color:var(--iq-accent); font-family:inherit; font-size:11.5px; font-weight:800; cursor:pointer;}
+.inquiry-guide-overlay{position:fixed; inset:0; background:rgba(20,16,12,0.45); display:flex; align-items:center; justify-content:center; padding:24px; z-index:70;}
+.inquiry-guide-card{width:100%; max-width:300px; background:#fff; border-radius:16px; padding:14px 14px 16px; box-shadow:0 12px 40px rgba(0,0,0,0.3); font-family:"Noto Sans KR",system-ui,sans-serif; color:var(--iq-ink);}
+.inquiry-guide-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;}
+.inquiry-guide-title{font-size:13px; font-weight:800;}
+.inquiry-guide-link{display:flex; align-items:center; justify-content:space-between; margin-top:8px; padding:12px 14px; border-radius:11px; border:1px solid var(--iq-border-light); background:#fff; color:var(--iq-ink); font-size:13px; font-weight:800; text-decoration:none;}
+.inquiry-guide-link::after{content:'›'; color:var(--iq-accent); font-size:16px; line-height:1;}
 </style>
 </head>
 <body>
@@ -178,6 +185,7 @@ textarea.field-input{resize:vertical; min-height:56px; line-height:1.5;}
   const INQUIRY_PEOPLE = ['2명', '3명 이상', '1명'];
   const INQUIRY_LOCATIONS = ['피렌체', '토스카나', '돌로미티'];
   const INQUIRY_DEFAULT_LOCATION = '피렌체';
+  const INQUIRY_GUIDE_LINKS = [['피렌체', 'florence.html'], ['토스카나', 'tuscany.html'], ['돌로미티', 'dolomites.html']];
   const LOCATION_CATALOGS = {
     '피렌체': {
       groups: [
@@ -256,6 +264,22 @@ textarea.field-input{resize:vertical; min-height:56px; line-height:1.5;}
       people:'', message:''
     }
   };
+
+  // 상품 안내를 보고 돌아와도 작성하던 내용이 남도록 보관 (안내 버튼을 누른 탭에서만)
+  const INQUIRY_DRAFT_KEY = 'fotoro-inquiry-draft';
+  const inquiryPristine = JSON.stringify(inquiryState.inquiry);
+  function startInquiryDraft(){
+    try{ sessionStorage.setItem(INQUIRY_DRAFT_KEY, JSON.stringify(inquiryState.inquiry)); }catch(e){}
+  }
+  function keepInquiryDraft(){
+    try{ if(sessionStorage.getItem(INQUIRY_DRAFT_KEY) !== null) startInquiryDraft(); }catch(e){}
+  }
+  function restoreInquiryDraft(){
+    try{
+      const saved = sessionStorage.getItem(INQUIRY_DRAFT_KEY);
+      if(saved && JSON.stringify(inquiryState.inquiry) === inquiryPristine) Object.assign(inquiryState.inquiry, JSON.parse(saved));
+    }catch(e){}
+  }
 
   function inquiryCurrentCatalog(){
     const q = inquiryState.inquiry;
@@ -346,6 +370,7 @@ textarea.field-input{resize:vertical; min-height:56px; line-height:1.5;}
   function refreshInquiryPreview(){
     const el = document.getElementById('inquiryPreview');
     if(el) el.textContent = buildInquiryText();
+    keepInquiryDraft();
   }
 
   function selectInquiryChoice(el, key, value){
@@ -445,13 +470,53 @@ textarea.field-input{resize:vertical; min-height:56px; line-height:1.5;}
   }
 
   function openInquiry(){
+    restoreInquiryDraft();
     inquiryState.open = true;
     renderInquiryModal();
   }
   function closeInquiry(){
+    closeInquiryGuide();
     inquiryState.open = false;
     document.getElementById('inquiryRoot').innerHTML = '';
   }
+
+  // ===== 상품 안내 팝업 (문의 양식 맨 위 버튼) =====
+  function openInquiryGuide(){
+    closeInquiryGuide();
+    const box = document.createElement('div');
+    box.id = 'inquiryGuide';
+    box.className = 'inquiry-guide-overlay';
+    box.onclick = closeInquiryGuide;
+    box.innerHTML = `
+      <div class="inquiry-guide-card" role="dialog" aria-label="상품구성·금액 안내" onclick="event.stopPropagation()">
+        <div class="inquiry-guide-head">
+          <div class="inquiry-guide-title">상품구성·금액 안내</div>
+          <div class="inquiry-close" onclick="closeInquiryGuide()">✕</div>
+        </div>
+        ${INQUIRY_GUIDE_LINKS.map(([name, href]) => `<a class="inquiry-guide-link" href="${href}" target="_blank" rel="noopener" onclick="goInquiryGuide(event,'${href}')">${name}</a>`).join('')}
+      </div>`;
+    document.body.appendChild(box);
+  }
+  function closeInquiryGuide(){
+    const el = document.getElementById('inquiryGuide');
+    if(el) el.remove();
+  }
+  function goInquiryGuide(e, href){
+    // 지금 보고 있는 페이지의 안내면 이동하지 않고 팝업과 양식만 닫는다
+    const here = location.pathname.split('/').pop().replace(/\.html$/, '');
+    if(here === href.replace(/\.html$/, '')){
+      e.preventDefault();
+      closeInquiry();
+      window.scrollTo({ top:0, behavior:'smooth' });
+      return;
+    }
+    startInquiryDraft();
+    setTimeout(closeInquiryGuide, 0);
+  }
+  // ESC는 안내 팝업이 열려 있으면 그것만 닫는다
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape' && document.getElementById('inquiryGuide')){ e.stopImmediatePropagation(); closeInquiryGuide(); }
+  }, true);
 
   function renderInquiryModal(){
     const root = document.getElementById('inquiryRoot');
@@ -511,6 +576,8 @@ textarea.field-input{resize:vertical; min-height:56px; line-height:1.5;}
             <div class="inquiry-close" onclick="closeInquiry()">✕</div>
           </div>
 
+          <button type="button" class="inquiry-guide" onclick="openInquiryGuide()">📋 상품구성·금액 먼저 확인하기 ›</button>
+
           <div class="field-group">
             <div class="field-label">성함</div>
             <input type="text" class="field-input" placeholder="예: 홍길동" value="${escapeHtml(inquiryState.inquiry.name)}" oninput="inquiryState.inquiry.name=this.value; refreshInquiryPreview();">
@@ -554,7 +621,7 @@ textarea.field-input{resize:vertical; min-height:56px; line-height:1.5;}
 
           <div class="field-group">
             <div class="field-label">기타 하고 싶은 말</div>
-            <textarea class="field-input" rows="3" placeholder="궁금한 점이나 요청사항을 자유롭게 적어주세요." oninput="inquiryState.inquiry.message=this.value; refreshInquiryPreview();"></textarea>
+            <textarea class="field-input" rows="3" placeholder="궁금한 점이나 요청사항을 자유롭게 적어주세요." oninput="inquiryState.inquiry.message=this.value; refreshInquiryPreview();">${escapeHtml(inquiryState.inquiry.message)}</textarea>
           </div>
 
           <div class="field-group">
@@ -574,6 +641,7 @@ textarea.field-input{resize:vertical; min-height:56px; line-height:1.5;}
     const newCard = root.querySelector('.inquiry-card');
     renderInquiryCalendar();
     if(newCard) newCard.scrollTop = prevScroll;
+    keepInquiryDraft();
   }
 
   function inquiryDaysInMonth(y, m){ return new Date(y, m + 1, 0).getDate(); }
