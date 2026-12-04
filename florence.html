@@ -2311,6 +2311,7 @@ header nav {
   </div>
 
   <div class="notes-block">
+  <div class="extra-note pkg-suit-note" hidden>패키지 진행시 +50유로에 남성 수트추가 가능합니다.</div>
   <div class="extra-note">
     11월-2월의 경우, 2시간은 낮 상품을 권장드리며, 야경 촬영은 일몰+야경 3시간 진행하시면 됩니다.<br>
   </div>
@@ -2481,6 +2482,7 @@ header nav {
   </div>
 
   <div class="notes-block">
+    <div class="extra-note pkg-suit-note" hidden>패키지 진행시 +50유로에 남성 수트추가 가능합니다.</div>
     <div class="event-note">
       블로그 업로드 후기 이벤트 진행 중 (상품권 3만원 또는 아크릴 액자 12x16)
     </div>
@@ -3285,6 +3287,7 @@ header nav {
     document.querySelectorAll('.addon-toggle-btn:not(.ext-toggle-btn)').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.mode === addonMode);
     });
+    document.querySelectorAll('.pkg-suit-note').forEach(el => { el.hidden = addonMode !== 'package'; });
     updateAllPrices();
     equalizeCardHeights();
     equalizeTabContentHeights();

@@ -2209,6 +2209,7 @@ header nav {
   </div>
 
   <div class="notes-block">
+  <div class="extra-note pkg-suit-note" hidden>With the package, a men's suit can be added for +50 EUR.</div>
   <div class="extra-note">
     For Nov–Feb, we recommend the Daylight package for 2h sessions, or 3h Sunset + Night for night shots.<br>
   </div>
@@ -2374,7 +2375,9 @@ header nav {
     <button class="carousel-arrow" onclick="moveCarousel('carousel-morning', 1)">›</button>
   </div>
 
-  
+  <div class="notes-block">
+  <div class="extra-note pkg-suit-note" hidden>With the package, a men's suit can be added for +50 EUR.</div>
+</div>
 
 </div>
 
@@ -3091,6 +3094,7 @@ header nav {
     document.querySelectorAll('.addon-toggle-btn:not(.ext-toggle-btn)').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.mode === addonMode);
     });
+    document.querySelectorAll('.pkg-suit-note').forEach(el => { el.hidden = addonMode !== 'package'; });
     updateAllPrices();
     equalizeCardHeights();
     equalizeTabContentHeights();
