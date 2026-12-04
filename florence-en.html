@@ -1006,7 +1006,13 @@
 
     .option-card {
       flex: 0 0 18%;
+      min-width: 183px; /* keeps cards as wide as on large screens so the description is not cut off */
       cursor: pointer;
+    }
+
+    .option-card .option-desc-wrap {
+      height: auto;
+      min-height: 96px;
     }
 
     .carousel-wrap {
@@ -1683,7 +1689,8 @@
   }
 
   .option-card .option-desc-wrap {
-    height: 70px;
+    height: auto;
+    min-height: 70px;
     overflow: hidden;
     margin-bottom: 5px;
   }

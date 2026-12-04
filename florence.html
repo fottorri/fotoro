@@ -1041,7 +1041,13 @@
 
     .option-card {
       flex: 0 0 18%;
+      min-width: 183px; /* 좁은 PC 창에서도 설명 글이 잘리지 않도록 넓은 화면과 같은 폭 유지 */
       cursor: pointer;
+    }
+
+    .option-card .option-desc-wrap {
+      height: auto;
+      min-height: 70px;
     }
 
     .carousel-wrap {
