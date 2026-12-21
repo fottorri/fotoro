@@ -891,6 +891,7 @@ textarea.field-input{resize:vertical; min-height:56px; line-height:1.5;}
 .choice-btn.tight{padding:5px 8px; font-size:10px;}
 .field-input.inline{flex:1; min-width:110px; width:auto;}
 .duration-divider{width:1px; align-self:stretch; background:var(--iq-border-light); margin:2px 3px;}
+.addon-vendor{font-size:10.5px; font-weight:800; color:var(--iq-ink);}
 .cal-widget{border:1px solid var(--iq-border-light); border-radius:10px; padding:8px; background:#fff;}
 .cal-head{display:flex; align-items:center; justify-content:space-between; gap:4px; margin-bottom:6px;}
 .cal-month-picker{display:flex; align-items:center; gap:4px;}
@@ -1838,7 +1839,7 @@ header nav {
           ${addonVisible ? `
           <div class="field-group">
             <div class="field-label">추가 옵션</div>
-            <div class="choice-row">${addonChips}${extendChip}</div>
+            <div class="choice-row">${addonChips ? '<span class="addon-vendor">살롱반하</span><span class="duration-divider"></span>' : ''}${addonChips}${extendChip}</div>
           </div>` : ''}
 
           <div class="field-group">
