@@ -619,6 +619,7 @@ header nav {
   flex-wrap: nowrap;
   justify-content: flex-end;
   gap: 6px 20px;
+  min-height: 24px; /* EN 버튼을 뺀 뒤에도 머리줄 높이 유지 */
 }
 
 .nav-more {
@@ -660,6 +661,10 @@ header nav {
 
   html.nav-more-ready header nav a:not(.lang-btn) {
     display: none;
+  }
+
+  html.nav-more-ready header nav {
+    min-height: 26px;
   }
 
   html.nav-more-ready header .lang-btn {
@@ -810,21 +815,11 @@ header nav {
     <a href="dolomites.html">돌로미티</a>
     <a href="hairmakeup.html">헤어&메이크업</a>
     <a href="https://instagram.com/fotoro.it" target="_blank">갤러리</a>
-    <a href="dolomites-en.html" class="lang-btn">EN</a>
   </nav>
 </header>
 
 <div class="page-title">
   <h1>돌로미티 상품안내</h1>
-  <!-- 은은한 2초 텍스트 전환 박스 -->
-<div class="lang-notice-wrap">
-  <div class="lang-notice-slide active">
-    <span class="badge">[안내]</span> 본 페이지 금액은 <strong>한국 계좌 송금(원화 결제)</strong> 기준입니다. 해외 거주자는 상단 <strong>[EN]</strong>을 이용해 주세요.
-  </div>
-  <div class="lang-notice-slide">
-    <span class="badge">[Notice]</span> Prices on this page are for <strong>KRW bank transfer</strong>. For foreign currencies, please click <strong>[EN]</strong> above.
-  </div>
-</div>
   <p>
     촬영 장소는 <span class="accent">3곳 이상</span>이고, 장소 조율 후 진행합니다.<br>
     <span class="accent">돌로미티에서 헤메를 진행하는 경우 고객님 숙소에서 진행</span>됩니다.<br>
@@ -964,7 +959,6 @@ header nav {
     SINCE 2018, 이탈리아스냅 전문 포토로
   </div>
   <div class="footer-info">
-    포토로 | 국내 사업자등록번호: 519-41-00680<br>
     &copy; fotoro all rights reserved<br>
     fotoro_@naver.com
   </div>

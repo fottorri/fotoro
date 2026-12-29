@@ -934,6 +934,7 @@ header nav {
   flex-wrap: nowrap;
   justify-content: flex-end;
   gap: 6px 20px;
+  min-height: 24px; /* EN 버튼을 뺀 뒤에도 머리줄 높이 유지 */
 }
 
 .nav-more {
@@ -975,6 +976,10 @@ header nav {
 
   html.nav-more-ready header nav a:not(.lang-btn) {
     display: none;
+  }
+
+  html.nav-more-ready header nav {
+    min-height: 26px;
   }
 
   html.nav-more-ready header .lang-btn {
@@ -1125,20 +1130,11 @@ header nav {
     <a href="dolomites.html">돌로미티</a>
     <a href="hairmakeup.html">헤어&메이크업</a>
     <a href="https://instagram.com/fotoro.it" target="_blank">갤러리</a>
-    <a href="hairmakeup-en.html" class="lang-btn">EN</a>
   </nav>
 </header>
 
 <div class="page-title">
   <h1>Hair & Make up & Dress 패키지</h1>
-  <div class="lang-notice-wrap">
-      <div class="lang-notice-slide active">
-        <span class="badge">[안내]</span> 본 페이지 금액은 <strong>한국 계좌 송금(원화 결제)</strong> 기준입니다. 해외 거주자는 상단 <strong>[EN]</strong>을 이용해 주세요.
-      </div>
-      <div class="lang-notice-slide">
-        <span class="badge">[Notice]</span> Prices on this page are for <strong>KRW bank transfer</strong>. For foreign currencies, please click <strong>[EN]</strong> above.
-      </div>
-    </div>
   <p>
     이탈리아 헤메드 서비스는 제주도에서 오랜 기간 전문적으로 진행했던 1인 샵 '살롱반하'와 함께 합니다. 
     오로지 <span class="accent">'포토로와 살롱반하'에서만 진행하는 할인 패키지 상품</span>이 안내되어 있습니다.
@@ -1311,7 +1307,6 @@ header nav {
     SINCE 2018, 이탈리아스냅 전문 포토로
   </div>
   <div class="footer-info">
-    포토로 | 국내 사업자등록번호: 519-41-00680<br>
     &copy; fotoro all rights reserved<br>
     fotoro_@naver.com
   </div>
